@@ -199,7 +199,7 @@
     var bar = el("header", "dd-bar");
     elBack = el("button", "dd-btn dd-btn-back");
     elBack.type = "button";
-    elBack.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span>';
+    elBack.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span>';
 
     var head = el("div", "dd-head");
     elTitle = el("h2"); elTitle.id = "dd-title";
@@ -211,7 +211,7 @@
     /* Says what it does, not what it is. "Close" alone leaves a child's helper
        guessing whether it closes the page, the book or the app. */
     elClose.setAttribute("aria-label", "Close. Go back to the story");
-    elClose.innerHTML = '<span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    elClose.innerHTML = '<span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     bar.appendChild(elBack); bar.appendChild(head); bar.appendChild(elClose);
 
@@ -223,7 +223,7 @@
     elPos = el("div", "dd-pos");
     elNext = el("button", "dd-btn dd-next");
     elNext.type = "button";
-    elNext.innerHTML = '<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    elNext.innerHTML = '<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     foot.appendChild(elDots); foot.appendChild(elPos); foot.appendChild(elNext);
 
     panel.appendChild(bar); panel.appendChild(elBody); panel.appendChild(foot);
@@ -1344,7 +1344,7 @@
     return (text && map && map[text]) ? text : null;
   }
 
-  var EAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var EAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="dd-rock-ear"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* The pulse runs for an estimated span rather than until the clip ends,
      because the shim that plays it replaces `speechSynthesis.speak` wholesale

@@ -44,11 +44,14 @@
   var uid = 0;
 
   /* ---------- settings, shared with the story pages ------------------------ */
+  /* Through SafeStorage (../safe-storage.js), which never throws: with Safari's
+     "Block All Cookies" on, a bare localStorage read here threw while this file
+     loaded and the whole explorer layer died (2026-11-01 audit). */
   var store = {
-    get sound() { return localStorage.getItem("adx-sound") !== "off"; },
-    set sound(v) { localStorage.setItem("adx-sound", v ? "on" : "off"); },
-    get motion() { return localStorage.getItem("adx-motion") !== "reduce"; },
-    set motion(v) { localStorage.setItem("adx-motion", v ? "full" : "reduce"); }
+    get sound() { return SafeStorage.local.getItem("adx-sound") !== "off"; },
+    set sound(v) { SafeStorage.local.setItem("adx-sound", v ? "on" : "off"); },
+    get motion() { return SafeStorage.local.getItem("adx-motion") !== "reduce"; },
+    set motion(v) { SafeStorage.local.setItem("adx-motion", v ? "full" : "reduce"); }
   };
   var calm = !store.motion ||
     (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -161,11 +164,11 @@
     el.className = "mx-bar";
     el.setAttribute("aria-label", "Solar System Explorer navigation");
     var left = MODE === "hub"
-      ? '<a class="mx-btn" href="page-20.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to the story</a>'
+      ? '<a class="mx-btn" href="page-20.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to the story</a>'
       : '<a class="mx-btn" href="page-m1.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Solar System Explorer</a>';
     el.innerHTML =
       '<a class="mx-btn home" href="https://veeranuchlee.github.io/children-apps/" ' +
-        'aria-label="Back to Children Games" title="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
+        'aria-label="Back to Children Games" title="Back to Children Games"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em;vertical-align:-.15em;margin-right:.3em"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
       left + '<span class="grow"></span>' +
       '<button class="mx-btn" id="mxSound" type="button" aria-pressed="' + store.sound + '">' +
         (store.sound ? ICON_SND_ON + "<span>Sound on</span>"
@@ -217,7 +220,7 @@
     var recorded = !!NARR.names[moon.id];
     var lab = MX_LAB[moon.interaction];
     sheet.innerHTML =
-      '<button class="mx-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button class="mx-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<div class="in"><div>' + art(moon.avatar) + '</div><div>' +
         '<h2>' + esc(moon.name) + '</h2>' +
         (moon.pron ? '<p class="pron">say it: ' + esc(moon.pron) + "</p>" : "") +
@@ -225,7 +228,7 @@
         "<p>" + esc(moon.factShort) + "</p>" +
         (moon.factExtra ? '<p class="extra">' + esc(moon.factExtra) + "</p>" : "") +
         '<div class="mx-acts">' +
-          (recorded ? '<button class="mx-pill primary" id="mxSay"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>Hear the name</button>' : "") +
+          (recorded ? '<button class="mx-pill primary" id="mxSay"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em;vertical-align:-.15em;margin-right:.3em"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>Hear the name</button>' : "") +
           (lab ? '<button class="mx-pill" id="mxLab">' + (lab.icon || "") +
             esc(lab.button) + "</button>" : "") +
           (opts.family !== false && MODE !== "family"
@@ -413,7 +416,7 @@
       '<div class="mx-ask" id="mxAsk"></div>' +
       '<div class="mx-answers" id="mxAnswers"></div>' +
       '<p class="mx-verdict" id="mxVerdict"></p>' +
-      '<button class="mx-pill" id="mxSkip" type="button">Another moon <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+      '<button class="mx-pill" id="mxSkip" type="button">Another moon <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1em;height:1em;vertical-align:-.15em;margin-left:.3em"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     document.body.appendChild(wrap);
 
     var levelsEl = wrap.querySelector("#mxLevels");

@@ -59,7 +59,11 @@
 //        gone estate-wide (INTERACTION-DIRECTION.md); this bump carries it.
 // v10 2026-10-06: Explorer bodies without recorded names expose no audio
 //        affordance or silent playback path; the written pronunciation stays.
-const CACHE_NAME = "solar-storybook-v18";
+// v19 2026-11-01: ./safe-storage.js on the eleven Moon Explorer pages -- with
+//        Safari's "Block All Cookies" on, moon-explorer.js read localStorage while
+//        loading and the explorer layer died. The helper is cached on first use like
+//        the pages themselves; this bump replaces their cached copies.
+const CACHE_NAME = "solar-storybook-v19";
 
 /* The front door and the first page: enough to open the book with no network.
    `./` and `./index.html` are the same document; both are listed because a child
